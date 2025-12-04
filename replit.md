@@ -88,8 +88,46 @@ Users need to provide their own Cerebras API key to use the chat functionality:
    - Suggest new approach
 4. Saves insights for session summary
 
+## Replit Environment Setup
+
+### Development Environment
+- **Python Version**: Python 3.11
+- **Development Server**: Simple HTTP server (`server.py`) on port 5000
+- **Workflow**: "Web Server" - runs `python server.py`
+- **Host Configuration**: Server binds to `0.0.0.0:5000` to work with Replit's proxy
+- **Cache Control**: Development server includes no-cache headers for fresh content during development
+
+### Deployment Configuration
+- **Deployment Type**: Static deployment
+- **Public Directory**: Root folder (`.`)
+- **Static Files**: `index.html`, `styles.css`, `script.js`, `mpt_scripts.json`
+- **No Build Required**: Pure HTML/CSS/JavaScript application
+
+### How to Run
+1. The "Web Server" workflow is automatically configured and running
+2. The application is accessible via the Replit webview
+3. Users need to provide their own Cerebras API key to use chat functionality
+
+### External Dependencies
+- Font Awesome 6.4.0 (CDN)
+- Markdown-it 13.0.1 (CDN)
+- Cerebras AI API (requires user's API key)
+
 ## Recent Changes
-- 2024-12-04: Initial import and Replit environment setup
+- 2024-12-04: Major improvement to bot's conversational behavior
+  - Added warm, varied greetings (5 different variations) that rotate randomly
+  - Bot now asks "с чем ты пришёл?" first instead of jumping into therapy questions
+  - Implemented conversation stage tracking (greeting → exploring → working → closing)
+  - Rewrote system prompt to teach AI natural conversation flow
+  - Scripts are now used as guidelines, not copied verbatim
+  - Bot adapts questions to context and responds to what user actually said
+  - Improved fallback responses for different conversation stages
+- 2024-12-04: GitHub import completed and Replit environment fully configured
+  - Installed Python 3.11 module
+  - Configured "Web Server" workflow for development
+  - Set up static deployment configuration
+  - Verified application runs successfully
+  - All static assets loading correctly
 - 2024-12-04: Enhanced bot with intelligent AI capabilities
   - Added comprehensive MPT system prompt
   - Implemented real Cerebras API integration
