@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>МПТ Терапевт | AI-психолог</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <div>
+                    <h1>МПТ Терапевт</h1>
+                    <p class="subtitle">AI-терапевт в методе Мета-Персональной Терапии</p>
+                </div>
+            </div>
+            
+            <div class="header-controls">
+                <!-- Кнопка настроек API -->
+                <button id="apiSettingsBtn" class="btn-api">
+                    <i class="fas fa-key"></i> API
+                </button>
+                
+                <!-- Управление сессиями -->
+                <div class="session-controls">
+                    <button id="newSessionBtn" class="btn-new-session">
+                        <i class="fas fa-plus"></i> Новая сессия
+                    </button>
+                    <button id="saveSessionBtn" class="btn-save-session">
+                        <i class="fas fa-save"></i> Сохранить
+                    </button>
+                    <button id="loadSessionBtn" class="btn-load-session">
+                        <i class="fas fa-folder-open"></i> Загрузить
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Модальное окно для API ключа -->
+        <div id="apiModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-key"></i> Настройки API</h3>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="api-form">
+                        <label for="apiKeyInput">
+                            <i class="fas fa-lock"></i> Cerebras API Key:
+                        </label>
+                        <input type="password" id="apiKeyInput" placeholder="Введите ваш API ключ">
+                        <div class="api-info">
+                            <p><i class="fas fa-info-circle"></i> Ключ сохраняется локально в вашем браузере</p>
+                            <p><i class="fas fa-shield-alt"></i> Ключ используется только для запросов к Cerebras AI</p>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button id="saveApiBtn" class="btn-primary">
+                            <i class="fas fa-save"></i> Сохранить ключ
+                        </button>
+                        <button class="btn-secondary modal-close">
+                            <i class="fas fa-times"></i> Отмена
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальное окно для загрузки сессий -->
+        <div id="sessionsModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-history"></i> Сохраненные сессии</h3>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="sessions-list" id="sessionsList">
+                        <!-- Список сессий будет здесь -->
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn-secondary modal-close">
+                            <i class="fas fa-times"></i> Закрыть
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Чат-интерфейс -->
+        <div class="chat-container">
+            <!-- Боковая панель с сценариями -->
+            <div class="sidebar">
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-rocket"></i> Быстрый старт</h3>
+                    <p class="sidebar-description">Выберите готовый сценарий для работы</p>
+                    
+                    <div class="scenario-categories">
+                        <div class="category">
+                            <h4><i class="fas fa-battery-half"></i> Энергия и мотивация</h4>
+                            <button class="scenario-btn" data-scenario="no_energy">
+                                <i class="fas fa-tired"></i> Нет сил и энергии
+                            </button>
+                            <button class="scenario-btn" data-scenario="procrastination">
+                                <i class="fas fa-clock"></i> Прокрастинация
+                            </button>
+                            <button class="scenario-btn" data-scenario="burnout">
+                                <i class="fas fa-fire-extinguisher"></i> Выгорание
+                            </button>
+                        </div>
+                        
+                        <div class="category">
+                            <h4><i class="fas fa-users"></i> Отношения</h4>
+                            <button class="scenario-btn" data-scenario="irritation">
+                                <i class="fas fa-angry"></i> Раздражение на других
+                            </button>
+                            <button class="scenario-btn" data-scenario="conflict">
+                                <i class="fas fa-fist-raised"></i> Конфликты
+                            </button>
+                            <button class="scenario-btn" data-scenario="loneliness">
+                                <i class="fas fa-user-friends"></i> Одиночество
+                            </button>
+                        </div>
+                        
+                        <div class="category">
+                            <h4><i class="fas fa-ghost"></i> Эмоции и страхи</h4>
+                            <button class="scenario-btn" data-scenario="anxiety">
+                                <i class="fas fa-wind"></i> Тревога и беспокойство
+                            </button>
+                            <button class="scenario-btn" data-scenario="fear">
+                                <i class="fas fa-ghost"></i> Страхи
+                            </button>
+                            <button class="scenario-btn" data-scenario="guilt">
+                                <i class="fas fa-weight"></i> Чувство вины
+                            </button>
+                            <button class="scenario-btn" data-scenario="shame">
+                                <i class="fas fa-mask"></i> Стыд
+                            </button>
+                        </div>
+                        
+                        <div class="category">
+                            <h4><i class="fas fa-bullseye"></i> Цели и решения</h4>
+                            <button class="scenario-btn" data-scenario="indecision">
+                                <i class="fas fa-crossroads"></i> Нерешительность
+                            </button>
+                            <button class="scenario-btn" data-scenario="goals">
+                                <i class="fas fa-flag-checkered"></i> Постановка целей
+                            </button>
+                            <button class="scenario-btn" data-scenario="change">
+                                <i class="fas fa-sync-alt"></i> Желание изменений
+                            </button>
+                        </div>
+                        
+                        <div class="category">
+                            <h4><i class="fas fa-money-bill-wave"></i> Деньги и карьера</h4>
+                            <button class="scenario-btn" data-scenario="money_fear">
+                                <i class="fas fa-money-bill-wave"></i> Страх денег
+                            </button>
+                            <button class="scenario-btn" data-scenario="career">
+                                <i class="fas fa-briefcase"></i> Карьерный рост
+                            </button>
+                            <button class="scenario-btn" data-scenario="self_value">
+                                <i class="fas fa-crown"></i> Самоценность
+                            </button>
+                        </div>
+                        
+                        <div class="category">
+                            <h4><i class="fas fa-heart"></i> Самоотношение</h4>
+                            <button class="scenario-btn" data-scenario="self_criticism">
+                                <i class="fas fa-user-minus"></i> Самокритика
+                            </button>
+                            <button class="scenario-btn" data-scenario="self_love">
+                                <i class="fas fa-heart"></i> Принятие себя
+                            </button>
+                            <button class="scenario-btn" data-scenario="perfectionism">
+                                <i class="fas fa-star"></i> Перфекционизм
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-history"></i> Текущая сессия</h3>
+                    <div class="session-info">
+                        <div class="info-item">
+                            <i class="far fa-clock"></i>
+                            <span>Начало: <span id="sessionStartTime">только что</span></span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-comments"></i>
+                            <span>Сообщений: <span id="messageCount">0</span></span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-brain"></i>
+                            <span>Сценарий: <span id="currentScenario">не выбран</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Основное окно чата -->
+            <div class="chat-main">
+                <div class="chat-header">
+                    <div class="chat-status">
+                        <div class="status-indicator" id="statusIndicator"></div>
+                        <span id="statusText">Готов к работе</span>
+                    </div>
+                    <div class="chat-title">
+                        <h2 id="sessionTitle">Новая сессия</h2>
+                        <input type="text" id="sessionTitleInput" placeholder="Название сессии" style="display: none;">
+                    </div>
+                </div>
+
+                <!-- История сообщений -->
+                <div class="messages" id="messagesContainer">
+                    <div class="message welcome-message">
+                        <div class="avatar">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="content">
+                            <div class="sender">МПТ Терапевт</div>
+                            <div class="text">
+                                <p>👋 Добро пожаловать в МПТ-терапию!</p>
+                                <p>Я помогу вам исследовать ваши запросы через метод Мета-Персональной Терапии.</p>
+                                <p><strong>Как работать:</strong></p>
+                                <ol>
+                                    <li>Опишите свою ситуацию в поле ниже</li>
+                                    <li>Или выберите готовый сценарий слева</li>
+                                    <li>Я буду задавать вопросы, помогающие найти глубинные потребности</li>
+                                    <li>Мы исследуем телесные ощущения, образы и метафоры</li>
+                                    <li>В конце определим конкретное действие для внедрения изменений</li>
+                                </ol>
+                                <p>Для начала работы нажмите на кнопку <i class="fas fa-key"></i> API в правом верхнем углу и введите ваш ключ.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Поле ввода -->
+                <div class="input-area">
+                    <div class="input-wrapper">
+                        <textarea 
+                            id="messageInput" 
+                            placeholder="Опишите вашу ситуацию... (Enter для отправки, Shift+Enter для новой строки)"
+                            rows="1"
+                        ></textarea>
+                        <div class="input-hints">
+                            <span class="hint">Пример: "Чувствую тревогу перед важной встречей"</span>
+                        </div>
+                    </div>
+                    <button id="sendButton" class="btn-send">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Подвал -->
+        <footer class="footer">
+            <p>
+                <i class="fas fa-heart"></i> 
+                Мета-Персональная Терапия © 2024 | 
+                <span class="disclaimer">AI-помощник для самопознания и развития</span>
+            </p>
+        </footer>
+    </div>
+
+    <!-- Скрипты -->
+    <script src="https://cdn.jsdelivr.net/npm/markdown-it@13.0.1/dist/markdown-it.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
