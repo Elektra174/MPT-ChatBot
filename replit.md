@@ -114,6 +114,21 @@ Users need to provide their own Cerebras API key to use the chat functionality:
 - Cerebras AI API (requires user's API key)
 
 ## Recent Changes
+- 2024-12-06: Enhanced therapy session flow and UX improvements
+  - Added autofocus on input field after sending messages for seamless interaction
+  - Created dedicated "Request Investigation" script for formulating client's therapeutic request
+  - Created "First Session" script for introducing MPT method and body awareness
+  - Enhanced SYSTEM_PROMPT with structured session phases (request investigation → first session → main work → closing)
+  - Added session phase tracking and automatic script selection based on client's issue keywords
+  - Bot now starts with request formulation, then first session introduction, then selects appropriate scripts
+  - AI uses scripts as guidelines, generating human-like responses instead of verbatim questions
+- 2024-12-06: GitHub import successfully configured for Replit environment
+  - Installed Python 3.11 module for development server
+  - Configured "Web Server" workflow to run on port 5000 with webview
+  - Set up static deployment configuration (public directory: root)
+  - Added .gitignore file for Python cache and development files
+  - Verified application loads correctly with all static assets
+  - Server properly configured with 0.0.0.0 binding and cache-control headers
 - 2024-12-04: Major improvement to bot's conversational behavior
   - Added warm, varied greetings (5 different variations) that rotate randomly
   - Bot now asks "с чем ты пришёл?" first instead of jumping into therapy questions
@@ -122,12 +137,6 @@ Users need to provide their own Cerebras API key to use the chat functionality:
   - Scripts are now used as guidelines, not copied verbatim
   - Bot adapts questions to context and responds to what user actually said
   - Improved fallback responses for different conversation stages
-- 2024-12-04: GitHub import completed and Replit environment fully configured
-  - Installed Python 3.11 module
-  - Configured "Web Server" workflow for development
-  - Set up static deployment configuration
-  - Verified application runs successfully
-  - All static assets loading correctly
 - 2024-12-04: Enhanced bot with intelligent AI capabilities
   - Added comprehensive MPT system prompt
   - Implemented real Cerebras API integration
